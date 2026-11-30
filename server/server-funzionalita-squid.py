@@ -34,7 +34,11 @@ SQUID_CHECK_INTERVAL = 0.5
 SQUID_CONF="/etc/squid/squid.conf"
 SQUID_CONF_ORI="/opt/gestioneProxy/server/squid.conf"
 
-OBJ_FUNZIONI=FZ("MOODLE",SQUID_CONF,
+OBJ_FUNZIONI_SQUID=FZ("SQUID",SQUID_CONF,
+    "/opt/gestioneProxy/server/squid/squid_exam",
+    SQUID_CONF_ORI
+)
+OBJ_FUNZIONI_MOODLE=FZ("MOODLE",SQUID_CONF,
     "/opt/gestioneProxy/server/moodle/squid_exam",
     SQUID_CONF_ORI
 )
@@ -216,7 +220,23 @@ def handle_command(code):
 
     if code == CODE_TEST:
         return RESPONSE_TEST_OK
-
+#************************************************************
+    # GESTIONE SQUID
+    if code == CODE_SQUID_STATUS:
+        if OBJ_FUNZIONI_SQUID.getStatus():
+            return RESPONSE_SQUID_OK
+        return RESPONSE_SQUID_NOK
+    if code == CODE_SQUID_START:
+        OBJ_FUNZIONI_SQUID.start()
+        if OBJ_FUNZIONI_SQUID.getStatus():
+            return RESPONSE_SQUID_OK
+        return RESPONSE_SQUID_NOK
+    if code == CODE_SQUID_STOP:
+        OBJ_FUNZIONI_SQUID.stop()
+        if OBJ_FUNZIONI_SQUID.getStatus():
+            return RESPONSE_SQUID_OK
+        return RESPONSE_SQUID_NOK
+'''
     if code == CODE_SQUID_STATUS:
         if is_squid_active():
             return RESPONSE_SQUID_OK
@@ -236,27 +256,29 @@ def handle_command(code):
 
         if stop_completed:
             return RESPONSE_SQUID_NOK
-
+'''
         print(
             "Timeout: impossibile confermare "
             "l'arresto completo di Squid",
             flush=True,
         )
+    #*****************************************************************************
     # GESTIONE MOODLE
     if code == CODE_MOODLE_STATUS:
-        if OBJ_FUNZIONI.getStatus():
+        if OBJ_FUNZIONI_MOODLE.getStatus():
             return RESPONSE_OK
         return RESPONSE_NOK
     if code == CODE_MOODLE_START:
-        OBJ_FUNZIONI.start()
-        if OBJ_FUNZIONI.getStatus():
+        OBJ_FUNZIONI_MOODLE.start()
+        if OBJ_FUNZIONI_MOODLE.getStatus():
             return RESPONSE_OK
         return RESPONSE_NOK
     if code == CODE_MOODLE_STOP:
-        OBJ_FUNZIONI.stop()
-        if OBJ_FUNZIONI.getStatus():
+        OBJ_FUNZIONI_MOODLE.stop()
+        if OBJ_FUNZIONI_MOODLE.getStatus():
             return RESPONSE_OK
         return RESPONSE_NOK
+    #*****************************************************************************
     # GESTIONE CISCO
     if code == CODE_CISCO_STATUS:
         if OBJ_FUNZIONI_CISCO.getStatus():
