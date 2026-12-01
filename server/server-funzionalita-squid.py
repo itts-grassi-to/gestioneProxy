@@ -34,7 +34,7 @@ SQUID_CHECK_INTERVAL = 0.5
 SQUID_CONF="/etc/squid/squid.conf"
 SQUID_CONF_ORI="/opt/gestioneProxy/server/squid.conf"
 
-OBJ_FUNZIONI_SQUID=FZ("SQUID",SQUID_CONF,
+OBJ_FUNZIONI_SQUID=FZ("SQUID_UNBLOCK",SQUID_CONF,
     "/opt/gestioneProxy/server/squid/squid_exam",
     SQUID_CONF_ORI
 )
@@ -236,7 +236,7 @@ def handle_command(code):
         if OBJ_FUNZIONI_SQUID.getStatus():
             return RESPONSE_SQUID_OK
         return RESPONSE_SQUID_NOK
-'''
+    '''
     if code == CODE_SQUID_STATUS:
         if is_squid_active():
             return RESPONSE_SQUID_OK
@@ -256,13 +256,14 @@ def handle_command(code):
 
         if stop_completed:
             return RESPONSE_SQUID_NOK
-'''
+
         print(
             "Timeout: impossibile confermare "
             "l'arresto completo di Squid",
             flush=True,
         )
-    #*****************************************************************************
+    '''
+#*****************************************************************************
     # GESTIONE MOODLE
     if code == CODE_MOODLE_STATUS:
         if OBJ_FUNZIONI_MOODLE.getStatus():
@@ -291,7 +292,7 @@ def handle_command(code):
         return RESPONSE_NOK
     if code == CODE_CISCO_STOP:
         OBJ_FUNZIONI_CISCO.stop()
-        if OBJ_FUNZIONI.getStatus():
+        if OBJ_FUNZIONI_CISCO.getStatus():
             return RESPONSE_OK
         return RESPONSE_NOK
 
@@ -409,7 +410,9 @@ def start_server():
 def is_squid_conf():
     with open(SQUID_CONF, "r", encoding="utf-8") as file:
                 prima_riga = file.readline()
-                return ("MOODLE" in prima_riga) or ("CISCO" in prima_riga)
+                return ("MOODLE" in prima_riga) \
+                        or ("CISCO" in prima_riga) \
+                        or ("SQUID_UNBLOCK" in prima_riga) 
 def inizializzazioneFileDiConfigurazione():
     if not is_squid_conf():
         result = subprocess.run(
