@@ -69,7 +69,7 @@ function GestioneFunzionalita({
                 }
 
                 setSquidState(data.active ? 'active' : 'inactive')
-                setSquidMessage(data.message || (data.active ? 'Squid attivo' : 'Squid non attivo'))
+                setSquidMessage(data.message || (data.active ? 'Navigazione attiva' : 'Navigazione non attiva'))
             } catch {
                 if (!cancelled) {
                     setSquidState('error')
@@ -185,7 +185,7 @@ function GestioneFunzionalita({
             }
 
             setSquidState(data.active ? 'active' : 'inactive')
-            setSquidMessage(data.message || (data.active ? 'Squid attivo' : 'Squid non attivo'))
+            setSquidMessage(data.message || (data.active ? 'Navigazione attiva' : 'Navigazione non attiva'))
         } catch {
             setSquidState('error')
             setSquidMessage('Backend non raggiungibile')
@@ -343,31 +343,35 @@ function GestioneFunzionalita({
                 {error && <p className="features-message error">{error}</p>}
                 {success && <p className="features-message success">{success}</p>}
 
-                {/* 1. SQUID PROXY SERVER */}
+                {/* 1. SQUID NAVIGAZIONE */}
                 <article className={`features-squid-row ${squidState}`}>
                     <div className="features-squid-main">
                         <div>
-                            <span className="features-squid-label">Servizio Squid</span>
-                            <strong>Squid Proxy Server</strong>
+                            <span className="features-squid-label">Servizio Navigazione</span>
+                            <strong>Modalità Navigazione</strong>
                         </div>
                         <p className="features-squid-status">{squidMessage}</p>
                     </div>
                     <div className="features-squid-actions">
+                        {/*
                         <button
                             className="features-button squid-status-button"
                             type="button"
                             onClick={() => handleSquidAction('stato')}
                             disabled={isBusy}
                         >
+                        
+
                             {squidAction === 'stato' ? 'Controllo...' : 'Stato'}
                         </button>
+                        
                         <button
                             className="features-button squid-stop-button"
                             type="button"
                             onClick={() => handleSquidAction('stop')}
                             disabled={!canManage || isBusy}
                         >
-                            {squidAction === 'stop' ? 'Stop...' : 'Stop'}
+                            {squidAction === 'stop' ? 'Stop...' : 'Libera'}
                         </button>
                         <button
                             className="features-button squid-start-button"
@@ -375,8 +379,9 @@ function GestioneFunzionalita({
                             onClick={() => handleSquidAction('avvia')}
                             disabled={!canManage || isBusy}
                         >
-                            {squidAction === 'avvia' ? 'Avvio...' : 'Avvia'}
+                            {squidAction === 'avvia' ? 'Avvio...' : 'Bloccata'}
                         </button>
+                        */}
                     </div>
                 </article>
 
@@ -384,8 +389,8 @@ function GestioneFunzionalita({
                 <article className={`features-squid-row ${moodleState}`}>
                     <div className="features-squid-main">
                         <div>
-                            <span className="features-squid-label">Servizio Squid</span>
-                            <strong>Modalità Squid Moodle</strong>
+                            <span className="features-squid-label">Servizio Moodle - FAD</span>
+                            <strong>Modalità Moodle - FAD</strong>
                         </div>
                         <p className="features-squid-status">{moodleMessage}</p>
                     </div>
@@ -421,8 +426,8 @@ function GestioneFunzionalita({
                 <article className={`features-squid-row ${ciscoState}`}>
                     <div className="features-squid-main">
                         <div>
-                            <span className="features-squid-label">Servizio Cisco</span>
-                            <strong>Modalità Cisco</strong>
+                            <span className="features-squid-label">Servizio Esame Cisco</span>
+                            <strong>Modalità Esame Cisco</strong>
                         </div>
                         <p className="features-squid-status">{ciscoMessage}</p>
                     </div>

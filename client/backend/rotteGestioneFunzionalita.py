@@ -91,7 +91,7 @@ def create_squid_response(
             "success": True,
             "active": True,
             "status": "OK",
-            "message": "Squid attivo",
+            "message": "work in progress",
         }
 
     if response_code == "NOK":
@@ -99,7 +99,7 @@ def create_squid_response(
             "success": True,
             "active": False,
             "status": "NOK",
-            "message": "Squid non attivo",
+            "message": "work in progress",
         }
 
     raise HTTPException(
@@ -119,7 +119,7 @@ def create_squid_moodle_response(
             "success": True,
             "active": True,
             "status": "OK",
-            "message": "Modalità Squid Moodle attiva",
+            "message": "Modalità  Moodle-FAD attiva",
         }
 
     if response_code == "NOK":
@@ -127,7 +127,7 @@ def create_squid_moodle_response(
             "success": True,
             "active": False,
             "status": "NOK",
-            "message": "Modalità Squid Moodle non attiva",
+            "message": "Modalità Moodle-FAD non attiva",
         }
 
     raise HTTPException(
@@ -144,7 +144,7 @@ def create_cisco_response(response_code: str):
             "success": True,
             "active": True,
             "status": "OK",
-            "message": "Modalità Cisco attiva",
+            "message": "Modalità Esame Cisco attiva",
         }
 
     if response_code == "NOK":
@@ -152,7 +152,7 @@ def create_cisco_response(response_code: str):
             "success": True,
             "active": False,
             "status": "NOK",
-            "message": "Modalità Cisco non attiva",
+            "message": "Modalità Esame Cisco non attiva",
         }
 
     raise HTTPException(
